@@ -1,0 +1,45 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<<  /Length 277 >>
+stream
+BT /F1 12 Tf 16 TL 72 720 Td (Fictional services agreement between Northwind Traders and Contoso Ltd.) Tj T* (This document contains only invented information for testing redaction tools.) Tj T* (Clause 8 limits liability to the fees paid in the preceding twelve months.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Catalog /Pages 2 0 R /Names << /EmbeddedFiles << /Names [(notes.txt) 7 0 R] >> >> >>
+endobj
+6 0 obj
+<< /Type /EmbeddedFile /Subtype /text#2Fplain /Length 53 >>
+stream
+Internal notes: Jane Roe disputes the invoice total.
+
+endstream
+endobj
+7 0 obj
+<< /Type /Filespec /F (notes.txt) /UF (notes.txt) /Desc (Internal notes) /EF << /F 6 0 R >> >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000169 00000 n 
+0000000295 00000 n 
+0000000624 00000 n 
+0000000734 00000 n 
+0000000880 00000 n 
+trailer
+<< /Size 8 /Root 5 0 R /ID [<2b412876457a5f7577125fde21dce735> <2b412876457a5f7577125fde21dce735>] >>
+startxref
+990
+%%EOF

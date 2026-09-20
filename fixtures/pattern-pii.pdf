@@ -1,0 +1,33 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<<  /Length 283 >>
+stream
+BT /F1 12 Tf 18 TL 72 720 Td (Fictional contact sheet used to test pattern detection.) Tj T* (Email: jane.roe@example.com) Tj T* (Phone: +1 \(555\) 010-4477) Tj T* (Social security number: 123-45-6789) Tj T* (Card: 4111 1111 1111 1111) Tj T* (IBAN: GB82 WEST 1234 5698 7654 32) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000169 00000 n 
+0000000295 00000 n 
+0000000630 00000 n 
+trailer
+<< /Size 6 /Root 5 0 R /ID [<36486f73c11999ed08ffbc83f76db762> <36486f73c11999ed08ffbc83f76db762>] >>
+startxref
+679
+%%EOF

@@ -1,0 +1,48 @@
+{
+  "name": "@dochush/pdf-redaction-checker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser-only checker for redacted PDFs. Finds text left under black boxes, hidden data and earlier versions. Nothing is uploaded.",
+  "license": "Apache-2.0",
+  "homepage": "https://dochush.com/tools/pdf-redaction-checker/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dochush/pdf-redaction-checker.git"
+  },
+  "type": "module",
+  "packageManager": "pnpm@10.34.5",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build && node scripts/verify-dist.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "check": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.worker.json --noEmit && eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "fixtures:build": "node fixtures/build.mjs",
+    "fixtures:check": "node fixtures/build.mjs --check",
+    "e2e": "node scripts/e2e-cdp.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.3.289"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@napi-rs/canvas": "1.0.8",
+    "@types/node": "24.10.1",
+    "ajv": "8.20.0",
+    "eslint": "10.10.0",
+    "prettier": "3.9.6",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.70.0",
+    "vite": "7.3.6",
+    "vitest": "4.1.11"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <title>PDF Redaction Checker — check a redacted PDF in your browser</title>
+    <meta
+      name="description"
+      content="Drop a redacted PDF and check it in your browser for text left under black boxes, hidden data and earlier versions. Nothing is uploaded."
+    />
+    <meta name="color-scheme" content="light" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main class="prc-page">
+      <header class="prc-masthead">
+        <p class="prc-brand">
+          <a href="https://dochush.com/">DocHush</a>
+          <span aria-hidden="true">/</span>
+          <span>PDF Redaction Checker</span>
+        </p>
+        <h1>Check a redacted PDF in your browser</h1>
+        <p class="prc-lede">
+          Finds text left under black boxes, hidden data and earlier versions of the file. The file
+          never leaves this page.
+        </p>
+      </header>
+      <div id="app" data-checker-root>
+        <noscript>
+          <p>
+            This checker runs entirely in your browser and needs JavaScript. Nothing is uploaded.
+          </p>
+        </noscript>
+      </div>
+      <footer class="prc-footer">
+        <p>
+          Open source under Apache-2.0.
+          <a href="https://github.com/dochush/pdf-redaction-checker">Source on GitHub</a> ·
+          <a href="https://dochush.com/guides/check-redacted-pdf/">How to check a redacted PDF</a>
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

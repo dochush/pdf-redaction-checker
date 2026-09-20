@@ -1,0 +1,82 @@
+{
+  "clean-text.pdf": {
+    "bytes": 1003,
+    "sha256": "409bf8afd7a57cbede751e2815d81830b8c74c0064b6073f07c09dab915932cd"
+  },
+  "cover-rect-content.pdf": {
+    "bytes": 1038,
+    "sha256": "c7287fe6fd943a3b5f679069551ef271f4270bf1224eaf57a139fcd70e046791"
+  },
+  "cover-square-annot.pdf": {
+    "bytes": 1316,
+    "sha256": "7f83eb238a1066fa2c8c95adb4137e085eb4aeb62174b30f82af838d7b173c77"
+  },
+  "cover-square-annot-noap.pdf": {
+    "bytes": 1158,
+    "sha256": "fb76a965556ceb2dd7bfe866739b216c375b3fc00f5b7b5350a76c5f1fbd37df"
+  },
+  "unapplied-redact-annot.pdf": {
+    "bytes": 1215,
+    "sha256": "bcbd84a7c62d722ad76aae4b7350c1c424b74005809387858802396001b02070"
+  },
+  "white-text.pdf": {
+    "bytes": 1018,
+    "sha256": "983ec97dd511bd81df296e54ca58ad7975384bf5bbaff5d7c2e0cc50846124b0"
+  },
+  "render-mode-3.pdf": {
+    "bytes": 1047,
+    "sha256": "6fec2a540bcc386456f325f6c8eda583cccf97cd563f611bac1a0de8ba6d6c31"
+  },
+  "offpage-text.pdf": {
+    "bytes": 1002,
+    "sha256": "c472367410c86a9b04f68a66082457fcd3b30157ce0f5e6296dfe65a86962c87"
+  },
+  "metadata-leak.pdf": {
+    "bytes": 1975,
+    "sha256": "24b1db44a5121a703f683d7f921b9f9e649f7a15aa3d68bb3b375dc1c2915920"
+  },
+  "attachment.pdf": {
+    "bytes": 1289,
+    "sha256": "8825e279a218e25822b62e0c4de3e0e2d0aeec044b8dd7818a51ade1c72015ef"
+  },
+  "bookmarks.pdf": {
+    "bytes": 1183,
+    "sha256": "1348ebd71b2a9b0eeed8c01aabcae7737f4c947e20791583378f4384c8f95c60"
+  },
+  "hidden-layer.pdf": {
+    "bytes": 1207,
+    "sha256": "49e46a12159b9813ea91005ae35d81804d989465bf62aa6a1e81c01ed215631f"
+  },
+  "form-field.pdf": {
+    "bytes": 1492,
+    "sha256": "eb737dd40c5a325c9762a8359fa61e0ac1c4c62ef4c0ac46686fd51eea4baa44"
+  },
+  "javascript.pdf": {
+    "bytes": 1009,
+    "sha256": "0bebc9e4792519ac76a9ae05a83651262ac87559a45c64474994ee8bddf94049"
+  },
+  "incremental-update.pdf": {
+    "bytes": 1592,
+    "sha256": "32da26959a66dcf2c7827f8ab31e1ba6a68e463dea7596f54008a750f7c634e1"
+  },
+  "pattern-pii.pdf": {
+    "bytes": 938,
+    "sha256": "fdfcdb4881b4ead4c269b5b9d56aadc9990da2ee0d1afab22c5ca4d1dd2744d1"
+  },
+  "image-only-redacted.pdf": {
+    "bytes": 968,
+    "sha256": "04f1d0579e1277367fb5e9f8a4e82262601d6beb9ce348d939adf027c4eaa483"
+  },
+  "many-pages.pdf": {
+    "bytes": 32085,
+    "sha256": "504cdeb4e52645569b7bd7f077464f5b74edf683b26609e38a47a27f2b0c82d4"
+  },
+  "encrypted-rc4.pdf": {
+    "bytes": 1378,
+    "sha256": "0757ea4e7e07c2c9b71da3ad6ce919514c992cff52978a80adf2fb6e85a1b111"
+  },
+  "encrypted-user-password.pdf": {
+    "bytes": 1378,
+    "sha256": "9d5898d68d010b2325af8755d03ab4bb1ed6a1b2b02c205ae20c81c12ba78f09"
+  }
+}

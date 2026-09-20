@@ -1,0 +1,598 @@
+/* PDF Redaction Checker UI. Every class is prefixed "prc-" and the font is inherited from the host
+   page so the same bundle fits the standalone page and dochush.com. */
+
+.prc-root {
+  --prc-fg: #1b1f24;
+  --prc-muted: #57606a;
+  --prc-border: #d0d7de;
+  --prc-surface: #f6f8fa;
+  --prc-bg: #ffffff;
+  --prc-accent: #0b57d0;
+  --prc-risk: #a40e26;
+  --prc-risk-bg: #fbe9ec;
+  --prc-review: #7a4b00;
+  --prc-review-bg: #fff3d6;
+  --prc-info: #1f4f8f;
+  --prc-info-bg: #e7f0fb;
+  --prc-ok: #1a6b3a;
+  --prc-ok-bg: #e6f4ea;
+  --prc-unverified: #4b5563;
+  --prc-unverified-bg: #eef1f4;
+  --prc-radius: 12px;
+  box-sizing: border-box;
+  display: grid;
+  gap: 1.25rem;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--prc-fg);
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.prc-root *,
+.prc-root *::before,
+.prc-root *::after {
+  box-sizing: inherit;
+}
+
+.prc-root [hidden] {
+  display: none !important;
+}
+
+.prc-root h2,
+.prc-root h3,
+.prc-root h4,
+.prc-root p,
+.prc-root pre,
+.prc-root dl,
+.prc-root ul {
+  margin: 0;
+}
+
+.prc-panel {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--prc-border);
+  border-radius: var(--prc-radius);
+  background: var(--prc-bg);
+}
+
+.prc-panel-title,
+.prc-group-title {
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+/* ----- options ------------------------------------------------------------------------------ */
+
+.prc-fieldset {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.prc-fieldset:disabled {
+  opacity: 0.6;
+}
+
+.prc-legend {
+  padding: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.prc-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.prc-label {
+  font-weight: 600;
+}
+
+.prc-hint {
+  color: var(--prc-muted);
+  font-size: 0.9rem;
+}
+
+.prc-textarea {
+  width: 100%;
+  min-height: 4.5rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--prc-border);
+  border-radius: 8px;
+  background: var(--prc-bg);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+.prc-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+}
+
+.prc-check {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  cursor: pointer;
+}
+
+.prc-check input {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+  accent-color: var(--prc-accent);
+}
+
+/* ----- drop zone ---------------------------------------------------------------------------- */
+
+.prc-dropzone {
+  position: relative;
+  border: 2px dashed var(--prc-border);
+  border-radius: var(--prc-radius);
+  background: var(--prc-surface);
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease;
+}
+
+.prc-dropzone.is-dragover,
+.prc-dropzone:focus-within {
+  border-color: var(--prc-accent);
+  background: #eef4fd;
+}
+
+.prc-dropzone[data-state='busy'] {
+  opacity: 0.6;
+}
+
+.prc-dropzone-label {
+  display: grid;
+  gap: 0.35rem;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.prc-dropzone[data-state='busy'] .prc-dropzone-label {
+  cursor: progress;
+}
+
+.prc-dropzone-title {
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.prc-dropzone-hint {
+  color: var(--prc-muted);
+  font-size: 0.92rem;
+}
+
+.prc-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+/* ----- buttons ------------------------------------------------------------------------------ */
+
+.prc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.prc-button {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--prc-accent);
+  border-radius: 8px;
+  background: var(--prc-accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.prc-button--secondary {
+  background: var(--prc-bg);
+  color: var(--prc-accent);
+}
+
+.prc-button--small {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.9rem;
+}
+
+.prc-button:hover {
+  filter: brightness(0.95);
+}
+
+.prc-root :is(button, input, textarea, summary, a):focus-visible {
+  outline: 3px solid var(--prc-accent);
+  outline-offset: 2px;
+}
+
+/* ----- progress ----------------------------------------------------------------------------- */
+
+.prc-progress {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.prc-progress-bar {
+  width: 100%;
+  height: 0.6rem;
+  accent-color: var(--prc-accent);
+}
+
+/* ----- results ------------------------------------------------------------------------------ */
+
+.prc-results {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.prc-result {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--prc-border);
+  border-left: 6px solid var(--prc-unverified);
+  border-radius: var(--prc-radius);
+  background: var(--prc-unverified-bg);
+}
+
+.prc-result--risk {
+  border-left-color: var(--prc-risk);
+  background: var(--prc-risk-bg);
+}
+
+.prc-result--ok {
+  border-left-color: var(--prc-ok);
+  background: var(--prc-ok-bg);
+}
+
+.prc-result-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.prc-result--risk .prc-result-title {
+  color: var(--prc-risk);
+}
+
+.prc-result--ok .prc-result-title {
+  color: var(--prc-ok);
+}
+
+.prc-result--unverified .prc-result-title {
+  color: var(--prc-unverified);
+}
+
+.prc-counts {
+  color: var(--prc-muted);
+  font-size: 0.95rem;
+}
+
+.prc-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.6rem 1.5rem;
+  padding: 0.9rem 1.25rem;
+  border: 1px solid var(--prc-border);
+  border-radius: var(--prc-radius);
+  font-size: 0.95rem;
+}
+
+.prc-fact {
+  min-width: 0;
+}
+
+.prc-fact dt {
+  color: var(--prc-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.prc-fact dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.prc-mono,
+.prc-excerpt {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+.prc-group {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.prc-findings {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.prc-finding {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--prc-border);
+  border-left-width: 5px;
+  border-radius: 10px;
+  background: var(--prc-bg);
+}
+
+.prc-finding--risk {
+  border-left-color: var(--prc-risk);
+}
+
+.prc-finding--review {
+  border-left-color: var(--prc-review);
+}
+
+.prc-finding--info {
+  border-left-color: var(--prc-info);
+}
+
+.prc-finding-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  align-items: baseline;
+}
+
+.prc-finding-title {
+  flex: 1 1 14rem;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.prc-where {
+  color: var(--prc-muted);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.prc-tag {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.prc-tag--risk {
+  background: var(--prc-risk-bg);
+  color: var(--prc-risk);
+}
+
+.prc-tag--review {
+  background: var(--prc-review-bg);
+  color: var(--prc-review);
+}
+
+.prc-tag--info {
+  background: var(--prc-info-bg);
+  color: var(--prc-info);
+}
+
+.prc-finding-detail {
+  font-size: 0.95rem;
+}
+
+.prc-excerpt {
+  max-height: 12rem;
+  padding: 0.55rem 0.75rem;
+  overflow: auto;
+  border-radius: 8px;
+  background: var(--prc-surface);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.prc-finding-meta {
+  color: var(--prc-muted);
+  font-size: 0.85rem;
+}
+
+.prc-finding .prc-actions {
+  margin-top: 0;
+}
+
+.prc-preview {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.prc-preview-canvas {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--prc-border);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.prc-empty {
+  color: var(--prc-muted);
+}
+
+/* ----- coverage ----------------------------------------------------------------------------- */
+
+.prc-coverage {
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--prc-border);
+  border-radius: var(--prc-radius);
+}
+
+.prc-coverage-summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.prc-table-wrap {
+  max-width: 100%;
+  margin-top: 0.75rem;
+  overflow-x: auto;
+}
+
+.prc-coverage-table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.prc-coverage-table th,
+.prc-coverage-table td {
+  padding: 0.45rem 0.6rem;
+  border-top: 1px solid var(--prc-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prc-coverage-table thead th {
+  border-top: 0;
+  color: var(--prc-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.prc-coverage-table tbody th {
+  font-weight: 600;
+}
+
+.prc-coverage-table tr[data-check-status='failed'] td,
+.prc-coverage-table tr[data-check-status='incomplete'] td {
+  color: var(--prc-review);
+}
+
+/* ----- limits and footer -------------------------------------------------------------------- */
+
+.prc-limits {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.9rem 1.25rem;
+  border: 1px solid var(--prc-border);
+  border-radius: var(--prc-radius);
+  background: var(--prc-surface);
+}
+
+.prc-limits ul {
+  display: grid;
+  gap: 0.3rem;
+  padding-left: 1.2rem;
+  font-size: 0.93rem;
+}
+
+.prc-toolinfo {
+  color: var(--prc-muted);
+  font-size: 0.85rem;
+}
+
+.prc-toolinfo a {
+  color: inherit;
+}
+
+/* ----- standalone page shell (index.html) --------------------------------------------------- */
+
+.prc-page {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  color: #1b1f24;
+}
+
+.prc-masthead {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.prc-masthead h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  line-height: 1.2;
+}
+
+.prc-brand {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  color: #57606a;
+  font-size: 0.95rem;
+}
+
+.prc-brand a {
+  color: inherit;
+  font-weight: 650;
+}
+
+.prc-lede {
+  margin: 0;
+  color: #57606a;
+  font-size: 1.05rem;
+}
+
+.prc-footer {
+  margin-top: 2.5rem;
+  color: #57606a;
+  font-size: 0.9rem;
+}
+
+.prc-footer a {
+  color: inherit;
+}
+
+@media (max-width: 480px) {
+  .prc-panel,
+  .prc-result,
+  .prc-facts,
+  .prc-limits,
+  .prc-coverage {
+    padding-right: 0.9rem;
+    padding-left: 0.9rem;
+  }
+
+  .prc-dropzone-label {
+    padding: 1.5rem 0.9rem;
+  }
+
+  .prc-button {
+    flex: 1 1 auto;
+  }
+}

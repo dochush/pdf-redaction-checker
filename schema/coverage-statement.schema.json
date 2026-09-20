@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dochush.com/tools/pdf-redaction-checker/coverage-statement.schema.json",
+  "title": "PDF redaction check coverage statement",
+  "description": "Output of the DocHush PDF Redaction Checker: which checks ran on a file, what they covered, and what they found. It records coverage; it does not attest that a file is free of sensitive content.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "tool",
+    "file",
+    "startedAt",
+    "finishedAt",
+    "resultClass",
+    "checks",
+    "findings",
+    "searchTerms",
+    "patterns",
+    "pagesRequested",
+    "limits",
+    "diagnostics"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "tool": { "$ref": "#/$defs/toolInfo" },
+    "file": { "$ref": "#/$defs/fileSummary" },
+    "startedAt": { "$ref": "#/$defs/timestamp" },
+    "finishedAt": { "$ref": "#/$defs/timestamp" },
+    "resultClass": { "$ref": "#/$defs/resultClass" },
+    "checks": {
+      "description": "One entry per check, always in the canonical order.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/checkCoverage" },
+      "minItems": 14,
+      "maxItems": 14
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    },
+    "searchTerms": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "patterns": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/patternId" },
+      "uniqueItems": true
+    },
+    "pagesRequested": {
+      "description": "Inclusive page range the user asked for, or null for every page.",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "limits": {
+      "description": "Plain-language limits of this run, including the standing limits of the method.",
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "diagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pdfjsWarnings", "cancelled"],
+      "properties": {
+        "pdfjsWarnings": { "type": "integer", "minimum": 0 },
+        "cancelled": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "resultClass": {
+      "description": "risk_found: at least one risk finding. not_found_in_scope: the checks that ran found nothing within their coverage. unverified: a check failed, was incomplete or was cancelled.",
+      "enum": ["risk_found", "not_found_in_scope", "unverified"]
+    },
+    "checkId": {
+      "enum": [
+        "file",
+        "document_structure",
+        "text_layer",
+        "hidden_text",
+        "annotations",
+        "metadata",
+        "attachments",
+        "outline",
+        "layers",
+        "form_fields",
+        "javascript",
+        "incremental_history",
+        "search",
+        "pattern_scan"
+      ]
+    },
+    "patternId": { "enum": ["email", "phone", "ssn", "card", "iban"] },
+    "toolInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "commit", "pdfjsVersion", "url"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "commit": { "type": "string", "minLength": 1 },
+        "pdfjsVersion": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "pattern": "^https://" }
+      }
+    },
+    "fileSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "bytes", "sha256", "pageCount", "encrypted"],
+      "properties": {
+        "name": { "type": "string" },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "pageCount": { "type": ["integer", "null"], "minimum": 0 },
+        "pdfVersion": { "type": "string", "pattern": "^\\d\\.\\d$" },
+        "encrypted": { "type": "boolean" },
+        "linearized": { "type": "boolean" },
+        "fingerprints": {
+          "type": "array",
+          "items": { "type": ["string", "null"] },
+          "minItems": 1,
+          "maxItems": 2
+        }
+      }
+    },
+    "checkCoverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status", "durationMs"],
+      "properties": {
+        "id": { "$ref": "#/$defs/checkId" },
+        "status": { "enum": ["complete", "incomplete", "failed", "not_applicable"] },
+        "reason": { "type": "string", "pattern": "^[a-z_]+$" },
+        "detail": { "type": "string" },
+        "pagesCovered": { "type": "integer", "minimum": 0 },
+        "pagesTotal": { "type": "integer", "minimum": 0 },
+        "durationMs": { "type": "number", "minimum": 0 }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "check", "type", "severity", "confidence", "title", "detail"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z_]+\\.[a-z_]+\\.\\d+$" },
+        "check": { "$ref": "#/$defs/checkId" },
+        "type": { "type": "string", "pattern": "^[a-z_]+$" },
+        "severity": { "enum": ["risk", "review", "info"] },
+        "confidence": {
+          "description": "rendered: seen in rendered pixels. structural: read from file structure. pattern: heuristic match. literal: exact bytes or text found.",
+          "enum": ["rendered", "structural", "pattern", "literal"]
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "detail": { "type": "string", "minLength": 1 },
+        "page": { "type": "integer", "minimum": 1 },
+        "bbox": {
+          "description": "PDF user-space rectangle [x0, y0, x1, y1].",
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "excerpt": { "type": "string" },
+        "source": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,484 @@
+{
+  "attachment.pdf": {
+    "resultClass": "risk_found",
+    "encrypted": false,
+    "pageCount": 1,
+    "checks": {
+      "incremental_history": "not_applicable:single_revision"
+    },
+    "findings": [
+      {
+        "check": "attachments",
+        "type": "embedded_file",
+        "severity": "risk"
+      },
+      {
+        "check": "search",
+        "type": "raw_bytes_match",
+        "severity": "risk"
+      }
+    ]
+  },
+  "bookmarks.pdf": {
+    "resultClass": "risk_found",
+    "encrypted": false,
+    "pageCount": 1,
+    "checks": {
+      "incremental_history": "not_applicable:single_revision"
+    },
+    "findings": [
+      {
+        "check": "search",
+        "type": "search_term_found",
+        "severity": "risk"
+      },
+      {
+        "check": "outline",
+        "type": "outline_titles",
+        "severity": "review"
+      }
+    ]
+  },
+  "clean-text.pdf": {
+    "resultClass": "not_found_in_scope",
+    "encrypted": false,
+    "pageCount": 1,
+    "checks": {
+      "incremental_history": "not_applicable:single_revision"
+    },
+    "findings": []
+  },
+  "cover-rect-content.pdf": {
+    "resultClass": "risk_found",
+    "encrypted": false,
+    "pageCount": 1,
+    "checks": {
+      "incremental_history": "not_applicable:single_revision"
+    },
+    "findings": [
+      {
+        "check": "hidden_text",
+        "type": "text_under_dark_cover",
+        "severity": "risk",
+        "page": 1
+      },
+      {
+        "check": "pattern_scan",
+        "type": "pattern_match",
+        "severity": "risk",
+        "page": 1
+      },
+      {
+        "check": "search",
+        "type": "search_term_found",
+        "severity": "risk",
+        "page": 1
+      }
+    ]
+  },
+  "cover-square-annot-noap.pdf": {
+    "resultClass": "risk_found",
+    "encrypted": false,
+    "pageCount": 1,
+    "checks": {
+      "incremental_history": "not_applicable:single_revision"
+    },
+    "findings": [
+      {
+        "check": "hidden_text",
+        "type": "text_under_annotation_cover",
+        "severity": "risk",
+        "page": 1
+      },
+      {
+        "check": "pattern_scan",
+        "type": "pattern_match",
+        "severity": "risk",
+        "page": 1
+      },
+      {
+        "check": "search",
+        "type": "search_term_found",
+        "severity": "risk",
+        "page": 1
+      }
+    ]
+  },
+  "cover-square-annot.pdf": {
+    "resultClass": "risk_found",
+    "encrypted": false,
+    "pageCount": 1,
+    "checks": {
+      "incremental_history": "not_applicable:single_revision"
+    },
+    "findings": [
+      {
+        "check": "hidden_text",
+        "type": "text_under_annotation_cover",
+        "severity": "risk",
+        "page": 1
+      },
+      {
+        "check": "pattern_scan",
+        "type": "pattern_match",
+        "severity": "risk",
+        "page": 1
+      },
+      {
+        "check": "search",
+        "type": "search_term_found",
+        "severity": "risk",
+        "page": 1
+      }
+    ]
+  },
+  "encrypted-rc4.pdf": {
+    "resultClass": "not_found_in_scope",
+    "encrypted": true,
+    "pageCount": 1,
+    "checks": {
+      "incremental_history": "not_applicable:single_revision"
+    },
+    "findings": [
+      {
+        "check": "metadata",
+        "type": "document_info",
+        "severity": "review"
+      }
+    ]
+  },
+  "encrypted-user-password.pdf": {
+    "resultClass": "not_found_in_scope",
+    "encrypted": true,
+    "pageCount": 1,
+    "checks": {
+      "incremental_history": "not_applicable:single_revision"
+    },
+    "findings": [
+      {
+        "check": "metadata",
+        "type": "document_info",
+        "severity": "review"
+      }
+    ],
+    "options": {
+      "password": "roe-2026"
+    }
+  },
+  "form-field.pdf": {
+    "resultClass": "risk_found",
+    "encrypted": false,
+    "pageCount": 1,
+    "checks": {
+      "incremental_history": "not_applicable:single_revision"
+    },
+    "findings": [
+      {
+        "check": "search",
+        "type": "search_term_found",
+        "severity": "risk"
+      },
+      {
+        "check": "form_fields",
+        "type": "form_field_value",
+        "severity": "review",
+        "page": 1
+      }
+    ]
+  },
+  "hidden-layer.pdf": {
+    "resultClass": "risk_found",
+    "encrypted": false,
+    "pageCount": 1,
+    "checks": {
+      "incremental_history": "not_applicable:single_revision"
+    },
+    "findings": [
+      {
+        "check": "hidden_text",
+        "type": "invisible_text",
+        "severity": "risk",
+        "page": 1
+      },
+      {
+        "check": "search",
+        "type": "search_term_found",
+        "severity": "risk",
+        "page": 1
+      },
+      {
+        "check": "layers",
+        "type": "hidden_layers_present",
+        "severity": "review"
+      }
+    ]
+  },
+  "image-only-redacted.pdf": {
+    "resultClass": "not_found_in_scope",
+    "encrypted": false,
+    "pageCount": 1,
+    "checks": {
+      "incremental_history": "not_applicable:single_revision"
+    },
+    "findings": [
+      {
+        "check": "text_layer",
+        "type": "image_only_page",
+        "severity": "info",
+        "page": 1
+      }
+    ]
+  },
+  "incremental-update.pdf": {
+    "resultClass": "risk_found",
+    "encrypted": false,
+    "pageCount": 1,
+    "checks": {},
+    "findings": [
+      {
+        "check": "incremental_history",
+        "type": "earlier_version_text",
+        "severity": "risk",
+        "page": 1
+      },
+      {
+        "check": "pattern_scan",
+        "type": "pattern_match",
+        "severity": "risk",
+        "page": 1
+      },
+      {
+        "check": "search",
+        "type": "search_term_found",
+        "severity": "risk",
+        "page": 1
+      },
+      {
+        "check": "document_structure",
+        "type": "modified_document_id",
+        "severity": "info"
+      }
+    ]
+  },
+  "javascript.pdf": {
+    "resultClass": "risk_found",
+    "encrypted": false,
+    "pageCount": 1,
+    "checks": {
+      "incremental_history": "not_applicable:single_revision"
+    },
+    "findings": [
+      {
+        "check": "search",
+        "type": "search_term_found",
+        "severity": "risk"
+      },
+      {
+        "check": "javascript",
+        "type": "document_javascript",
+        "severity": "review"
+      }
+    ]
+  },
+  "many-pages.pdf": {
+    "resultClass": "not_found_in_scope",
+    "encrypted": false,
+    "pageCount": 60,
+    "checks": {
+      "incremental_history": "not_applicable:single_revision"
+    },
+    "findings": []
+  },
+  "metadata-leak.pdf": {
+    "resultClass": "risk_found",
+    "encrypted": false,
+    "pageCount": 1,
+    "checks": {
+      "incremental_history": "not_applicable:single_revision"
+    },
+    "findings": [
+      {
+        "check": "search",
+        "type": "search_term_found",
+        "severity": "risk"
+      },
+      {
+        "check": "search",
+        "type": "search_term_found",
+        "severity": "risk"
+      },
+      {
+        "check": "search",
+        "type": "search_term_found",
+        "severity": "risk"
+      },
+      {
+        "check": "search",
+        "type": "search_term_found",
+        "severity": "risk"
+      },
+      {
+        "check": "metadata",
+        "type": "document_info",
+        "severity": "review"
+      },
+      {
+        "check": "metadata",
+        "type": "xmp_metadata",
+        "severity": "review"
+      }
+    ]
+  },
+  "offpage-text.pdf": {
+    "resultClass": "risk_found",
+    "encrypted": false,
+    "pageCount": 1,
+    "checks": {
+      "incremental_history": "not_applicable:single_revision"
+    },
+    "findings": [
+      {
+        "check": "hidden_text",
+        "type": "text_outside_page_area",
+        "severity": "risk",
+        "page": 1
+      },
+      {
+        "check": "search",
+        "type": "search_term_found",
+        "severity": "risk",
+        "page": 1
+      }
+    ]
+  },
+  "pattern-pii.pdf": {
+    "resultClass": "risk_found",
+    "encrypted": false,
+    "pageCount": 1,
+    "checks": {
+      "incremental_history": "not_applicable:single_revision"
+    },
+    "findings": [
+      {
+        "check": "search",
+        "type": "search_term_found",
+        "severity": "risk",
+        "page": 1
+      },
+      {
+        "check": "pattern_scan",
+        "type": "pattern_match",
+        "severity": "review",
+        "page": 1
+      },
+      {
+        "check": "pattern_scan",
+        "type": "pattern_match",
+        "severity": "review",
+        "page": 1
+      },
+      {
+        "check": "pattern_scan",
+        "type": "pattern_match",
+        "severity": "review",
+        "page": 1
+      },
+      {
+        "check": "pattern_scan",
+        "type": "pattern_match",
+        "severity": "review",
+        "page": 1
+      },
+      {
+        "check": "pattern_scan",
+        "type": "pattern_match",
+        "severity": "review",
+        "page": 1
+      }
+    ]
+  },
+  "render-mode-3.pdf": {
+    "resultClass": "risk_found",
+    "encrypted": false,
+    "pageCount": 1,
+    "checks": {
+      "incremental_history": "not_applicable:single_revision"
+    },
+    "findings": [
+      {
+        "check": "hidden_text",
+        "type": "invisible_text",
+        "severity": "risk",
+        "page": 1
+      },
+      {
+        "check": "hidden_text",
+        "type": "invisible_text",
+        "severity": "risk",
+        "page": 1
+      },
+      {
+        "check": "pattern_scan",
+        "type": "pattern_match",
+        "severity": "risk",
+        "page": 1
+      },
+      {
+        "check": "search",
+        "type": "search_term_found",
+        "severity": "risk",
+        "page": 1
+      }
+    ]
+  },
+  "unapplied-redact-annot.pdf": {
+    "resultClass": "risk_found",
+    "encrypted": false,
+    "pageCount": 1,
+    "checks": {
+      "incremental_history": "not_applicable:single_revision"
+    },
+    "findings": [
+      {
+        "check": "annotations",
+        "type": "unapplied_redaction",
+        "severity": "risk",
+        "page": 1
+      },
+      {
+        "check": "search",
+        "type": "search_term_found",
+        "severity": "risk",
+        "page": 1
+      },
+      {
+        "check": "pattern_scan",
+        "type": "pattern_match",
+        "severity": "review",
+        "page": 1
+      }
+    ]
+  },
+  "white-text.pdf": {
+    "resultClass": "risk_found",
+    "encrypted": false,
+    "pageCount": 1,
+    "checks": {
+      "incremental_history": "not_applicable:single_revision"
+    },
+    "findings": [
+      {
+        "check": "hidden_text",
+        "type": "invisible_text",
+        "severity": "risk",
+        "page": 1
+      },
+      {
+        "check": "search",
+        "type": "search_term_found",
+        "severity": "risk",
+        "page": 1
+      }
+    ]
+  }
+}

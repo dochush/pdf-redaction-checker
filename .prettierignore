@@ -1,0 +1,6 @@
+dist/
+node_modules/
+artifacts/
+pnpm-lock.yaml
+fixtures/*.pdf
+LICENSE
