@@ -326,6 +326,17 @@ define('metadata-leak.pdf', () => {
   return w.serialize({ root, info, ids: idPair('metadata-leak') }).bytes;
 });
 
+define('metadata-dates.pdf', () => {
+  const w = new Writer();
+  const s = skeleton(w);
+  // The digits of this date pass the Luhn check.
+  const info = w.add(
+    "<< /CreationDate (D:20261229212000Z00'00') /ModDate (D:20261229212000+01'00') /SourceModified (D:20261229212000) >>",
+  );
+  const root = s.finish({ contents: [textBlock(CLEAN_LINES)] });
+  return w.serialize({ root, info, ids: idPair('metadata-dates') }).bytes;
+});
+
 define('attachment.pdf', () => {
   const w = new Writer();
   const s = skeleton(w);

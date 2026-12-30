@@ -44,6 +44,13 @@ describe('scanPatterns', () => {
     expect(ids('Dated 2026-09-18, ref 555-0100, id 123456789012')).toEqual([]);
   });
 
+  it('ignores PDF dates as card numbers', () => {
+    expect(ids('4111 1111 1111 1111 D:20261229212000')).toEqual(['card:4111 1111 1111 1111']);
+    expect(ids("D:20261229212000Z00'00'")).toEqual([]);
+    expect(ids("D:202612290905-05'00'")).toEqual([]);
+    expect(ids('D:4111111111111111')).toEqual(['card:4111111111111111']);
+  });
+
   it('rejects SSNs with invalid groups', () => {
     expect(ids('000-45-6789 and 123-00-6789 and 123-45-0000')).toEqual([]);
   });
