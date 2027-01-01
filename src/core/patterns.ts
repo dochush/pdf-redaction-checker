@@ -153,7 +153,9 @@ export const PATTERNS: readonly PatternDefinition[] = [
   {
     id: 'card',
     label: PATTERN_LABELS.card,
-    regex: /(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)/gu,
+    // The digits of a PDF date (D:20261229212000) pass the Luhn check one time in ten.
+    regex:
+      /(?<!\d)(?!(?<=\bD:)(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])(?:[01]\d|2[0-3])[0-5]\d)(?:\d[ -]?){12,18}\d(?!\d)/gu,
     validate: (matched) => luhnValid(matched.replace(/\D/gu, '')),
   },
   {

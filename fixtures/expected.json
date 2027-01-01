@@ -1,4 +1,19 @@
 {
+  "metadata-dates.pdf": {
+    "resultClass": "not_found_in_scope",
+    "encrypted": false,
+    "pageCount": 1,
+    "checks": {
+      "incremental_history": "not_applicable:single_revision"
+    },
+    "findings": [
+      {
+        "check": "metadata",
+        "type": "document_info",
+        "severity": "review"
+      }
+    ]
+  },
   "attachment.pdf": {
     "resultClass": "risk_found",
     "encrypted": false,
